@@ -24,16 +24,16 @@ Chaque plugin regroupe plusieurs skills spécialisés par domaine :
 
 ```bash
 # Ajouter la marketplace
-claude marketplace add https://github.com/herold18/fullstack-dev-skills
+/plugin marketplace add STIFLEUR390/fullstack-dev-skills
 
 # Installer tous les plugins
-claude plugin install frontend@fullstack-dev-skills
-claude plugin install backend@fullstack-dev-skills
-claude plugin install cross-platform@fullstack-dev-skills
-claude plugin install database@fullstack-dev-skills
-claude plugin install design@fullstack-dev-skills
-claude plugin install devops@fullstack-dev-skills
-claude plugin install practices@fullstack-dev-skills
+/plugin install frontend@fullstack-dev-skills
+/plugin install backend@fullstack-dev-skills
+/plugin install cross-platform@fullstack-dev-skills
+/plugin install database@fullstack-dev-skills
+/plugin install design@fullstack-dev-skills
+/plugin install devops@fullstack-dev-skills
+/plugin install practices@fullstack-dev-skills
 ```
 
 ### Méthode 2 : Via Git Clone
