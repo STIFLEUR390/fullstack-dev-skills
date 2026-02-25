@@ -1,56 +1,56 @@
 ---
 name: nuxt-ui
-description: This skill should be used when the user asks to "create a Nuxt UI component", "use Nuxt UI button", "Nuxt UI form", "Nuxt UI modal", "Nuxt UI table", or works with Nuxt UI components in a Nuxt 3+ project. Covers Nuxt UI v4 components with Tailwind Variants theming, forms, modals, tables, dashboards, and data display.
+description: This skill should be used when the user asks to "create a Nuxt UI component", "use Nuxt UI", "add a modal", "build a form with Nuxt UI", "implement a table", or works with .vue files using @nuxt/ui. Covers Nuxt UI v4 components, Tailwind Variants theming, forms, modals, tables, and data display.
 version: 1.0.0
 user-invocable: true
 category: frontend
-tags: [nuxt, vue, ui, components, tailwind, dashboard]
-related-skills: vue-js, nuxt, shadcn-vue, html-css
-references: references/overview.md, references/components.md, references/theming.md, references/forms.md
+tags: [nuxt, vue, ui, components, tailwind, nuxt-ui]
+related-skills: vue-js, shadcn-vue, html-css, design-systems
+references: references/overview.md, references/components.md, references/theming.md
 versions:
-  nuxt-ui: "4.0"
-  nuxt: "3.x"
-  vue: "3.x"
+  nuxt: 4.x
+  nuxt-ui: 3.x/4.x
 license: MIT
 ---
 
-# Nuxt UI Component Skill
-
-Progressive guidance for Nuxt UI v4 components with Tailwind Variants theming.
+# Nuxt UI
 
 ## Quick Start
 
-```vue
+Nuxt UI is a UI library for Nuxt 4 built with Tailwind CSS and Headless UI. Install via `npx nuxi@latest module add ui` and start building components.
+
+\`\`\`vue
+<script setup lang="ts">
+const items = [
+  { label: 'Dashboard', icon: 'i-lucide-dashboard' },
+  { label: 'Users', icon: 'i-lucide-users' },
+]
+</script>
+
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader title="Welcome" />
-      <UPageBody>
-        <UButton>Click me</UButton>
-      </UPageBody>
-    </UPage>
+    <UNavigationMenu :items="items" />
   </UContainer>
 </template>
-```
+\`\`\`
 
 ## When to Use
 
 Activate this skill when:
-- Creating or editing `.vue` files in a Nuxt project with Nuxt UI
-- Using Nuxt UI components (UButton, UForm, UModal, UTable, etc.)
-- Working with Nuxt UI theming and variants
-- Building dashboards with Nuxt UI
-- Creating forms with validation
-- Displaying data with tables, lists, or cards
-- User mentions "Nuxt UI", "UButton", "UForm", "UTable"
+- Creating or editing `.vue` files using `@nuxt/ui` components
+- Working with `U` prefix components (UButton, UModal, UForm, etc.)
+- User mentions "Nuxt UI", "@nuxt/ui", "UButton", "UModal"
+- Building forms, modals, tables, or data displays
+- Configuring Nuxt UI theming or colors
+- Using Tailwind Variants for component styling
 
 ## Critical Rules
 
-1. **Prefixed components** - All Nuxt UI components start with `U` (UButton, UForm, UModal)
-2. **Tailwind Variants** - Use variant API for styling (color, size, variant props)
-3. **Form validation** - Use UForm with zod schemas for validation
-4. **Modals/Drawers** - Use `v-model` for state management
-5. **MCP for docs** - Use Nuxt UI MCP for up-to-date component docs
+1. **Nuxt UI Prefix** - All Nuxt UI components use the `U` prefix (UButton, UModal, UForm)
+2. **Icon Naming** - Icons use `i-{collection}-{name}` format (e.g., `i-lucide-home`)
+3. **Auto-imports** - Components and composables are auto-imported, no manual imports needed
+4. **TypeScript** - Nuxt UI has full TypeScript support, use it for better DX
+5. **Theme Config** - Configure colors in `nuxt.config.ts` under `ui` key
 
 ## Reference Guide
 
@@ -58,120 +58,94 @@ Activate this skill when:
 
 | Concept | Reference | When to consult |
 |---------|-----------|-----------------|
-| **Overview** | [overview.md](references/overview.md) | Starting with Nuxt UI |
-| **Components** | [components.md](references/components.md) | Finding the right component |
-| **Theming** | [theming.md](references/theming.md) | Customizing colors and styles |
-| **Forms** | [forms.md](references/forms.md) | Building forms with validation |
-
-### Component Categories
-
-| Category | Components | Example |
-|----------|-----------|---------|
-| **Form** | Form, Input, Select, Checkbox, Radio, Switch, Slider | Form validation |
-| **Data** | Table, Accordion, Carousel, Timeline, Tree, Empty | Data display |
-| **Overlay** | Modal, Slideover, Drawer, Popover, DropdownMenu, ContextMenu | Popups |
-| **Navigation** | NavigationMenu, Tabs, Breadcrumb, Pagination, Link | Navigation |
-| **Dashboard** | DashboardSidebar, DashboardNavbar, DashboardPanel | Admin panels |
-| **Layout** | App, Container, Header, Footer, Main, Page | Layout structure |
-| **Chat** | ChatMessages, ChatPrompt, ChatPalette | AI chat interfaces |
-| **Editor** | Editor, EditorToolbar, EditorMentionMenu | Rich text editing |
+| **Overview** | [overview.md](references/overview.md) | When starting with Nuxt UI |
+| **Components** | [components.md](references/components.md) | When using specific components |
+| **Theming** | [theming.md](references/theming.md) | When customizing colors/styles |
 
 ## Quick Reference
 
-### Common Components
+### Button Component
 
-```vue
-<!-- Button -->
-<UButton color="primary" variant="solid" size="md">
-  Click me
-</UButton>
+\`\`\`vue
+<UButton>Default</UButton>
+<UButton color="primary">Primary</UButton>
+<UButton variant="soft" icon="i-lucide-plus">Add</UButton>
+<UButton size="lg" block>Block Button</UButton>
+\`\`\`
 
-<!-- Form with validation -->
-<UForm :state="state" :schema="schema" @submit="onSubmit">
-  <UInput v-model="state.email" label="Email" />
-  <UButton type="submit">Submit</UButton>
-</UForm>
+### Modal
 
-<!-- Modal -->
-<UModal v-model="isOpen">
-  <UCard>
-    <template #header>Title</template>
-    <p>Content</p>
-  </UCard>
-</UModal>
+\`\`\`vue
+<script setup lang="ts">
+const isOpen = ref(false)
+</script>
 
-<!-- Table -->
-<UTable :rows="rows" :columns="columns" />
-
-<!-- Badge -->
-<UBadge color="green" variant="subtle">Active</UBadge>
-
-<!-- Card -->
-<UCard>
-  <template #header>Title</template>
-  <p>Content</p>
-  <template #footer>Footer</template>
-</UCard>
-```
-
-### Theming
-
-```vue
-<!-- Custom color -->
-<UButton color="my-custom" />
-
-<!-- Variant -->
-<UButton variant="soft" />
-<UButton variant="outline" />
-<UButton variant="ghost" />
-
-<!-- Size -->
-<UButton size="xs" />
-<UButton size="sm" />
-<UButton size="md" />
-<UButton size="lg" />
-<UButton size="xl" />
-```
-
-### Dashboard Layout
-
-```vue
 <template>
-  <UDashboardPage>
-    <UDashboardPanel>
-      <UDashboardSidebar />
-    </UDashboardPanel>
-    <UDashboardPanel>
-      <UDashboardNavbar />
-      <UDashboardToolbar />
-    </UDashboardPanel>
-  </UDashboardPage>
+  <UButton @click="isOpen = true">Open</UButton>
+
+  <UModal v-model="isOpen">
+    <UCard>
+      <template #header>Header</template>
+      <p>Content</p>
+    </UCard>
+  </UModal>
 </template>
-```
+\`\`\`
 
-## Nuxt UI MCP Integration
+### Form with Validation
 
-This skill uses the Nuxt UI MCP server to fetch up-to-date documentation:
+\`\`\`vue
+<script setup lang="ts">
+const state = reactive({
+  email: undefined,
+  password: undefined,
+})
 
-**Available MCP tools:**
-- `mcp__nuxt-ui-remote__list-components` - List all components
-- `mcp__nuxt-ui-remote__get-component` - Get component documentation
-- `mcp__nuxt-ui-remote__get-component-metadata` - Get component props/slots/events
-- `mcp__nuxt-ui-remote__list-examples` - List code examples
-- `mcp__nuxt-ui-remote__get-example` - Get specific example
+const validate = (state: any) => {
+  const errors = []
+  if (!state.email) errors.push({ path: 'email', message: 'Required' })
+  return errors
+}
+</script>
 
-**When fetching docs:**
-1. Use `list-components` to find the component
-2. Use `get-component` for full documentation
-3. Use `get-component-metadata` for API reference
+<template>
+  <UForm :state="state" :validate="validate">
+    <UFormGroup label="Email" name="email">
+      <UInput v-model="state.email" type="email" />
+    </UFormGroup>
 
-## Token Efficiency
+    <UButton type="submit">Submit</UButton>
+  </UForm>
+</template>
+\`\`\`
 
-Main skill: ~400 tokens. Each reference: ~800-1500 tokens. Only load relevant references.
+### Table
+
+\`\`\`vue
+<script setup lang="ts">
+const columns = [{
+  key: 'name',
+  label: 'Name'
+}, {
+  key: 'email',
+  label: 'Email'
+}]
+
+const people = [{
+  id: 1,
+  name: 'John Doe',
+  email: 'john@example.com'
+}]
+</script>
+
+<template>
+  <UTable :columns="columns" :rows="people" />
+</template>
+\`\`\`
 
 ## Related Skills
 
-- **vue-js**: Vue 3 Composition API and reactivity
-- **nuxt**: Nuxt 3/4 server-side features
+- **vue-js**: Vue 3 Composition API fundamentals
 - **shadcn-vue**: Alternative component library
-- **html-css**: HTML5 and CSS3 patterns
+- **html-css**: Tailwind CSS utilities
+- **design-systems**: Design tokens and consistency

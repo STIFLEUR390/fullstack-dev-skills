@@ -5,242 +5,71 @@
     "email": "herold@example.com"
   },
   "metadata": {
-    "description": "Comprehensive Claude Code skills for fullstack development with Laravel, Nuxt UI, Vue.js, PHP, MySQL, PostgreSQL, Docker, and best practices for Git, Testing, Security, and Code Review",
-    "version": "1.0.0"
+    "description": "Comprehensive Claude Code plugins for fullstack development - 7 category plugins covering Laravel, Nuxt UI, Vue.js, PHP, databases, DevOps, and best practices",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "laravel",
-      "source": "./skills/backend/laravel",
-      "description": "Laravel 11+ framework : routes, controllers, models, migrations, services, queues, testing with Action classes and Form Requests",
-      "version": "1.0.0",
+      "name": "frontend",
+      "source": "./skills/frontend",
+      "description": "Frontend development skills: Nuxt UI v4 components, Vue 3 Composition API, shadcn-vue accessible components, HTML5/CSS3 with Tailwind",
+      "version": "2.0.0",
+      "category": "frontend",
+      "keywords": ["frontend", "vue", "nuxt", "nuxt-ui", "shadcn-vue", "html", "css", "tailwind", "components", "ui"],
+      "strict": true
+    },
+    {
+      "name": "backend",
+      "source": "./skills/backend",
+      "description": "Backend development skills: Laravel 12 framework, PHP 8.3 modern practices, REST API, GraphQL with Lighthouse, Redis caching and queues",
+      "version": "2.0.0",
       "category": "backend",
-      "keywords": ["laravel", "php", "framework", "backend", "api"],
+      "keywords": ["backend", "laravel", "php", "api", "rest", "graphql", "redis", "lighthouse", "eloquent"],
       "strict": true
     },
     {
-      "name": "nuxt-ui",
-      "source": "./skills/frontend/nuxt-ui",
-      "description": "Nuxt UI v4 components with Tailwind Variants theming, forms, modals, tables, and data display",
-      "version": "1.0.0",
-      "category": "frontend",
-      "keywords": ["nuxt", "vue", "ui", "components", "tailwind"],
+      "name": "cross-platform",
+      "source": "./skills/cross-platform",
+      "description": "Cross-platform development skills: NativePHP v2/v3 for desktop/mobile apps, Tauri 2 for lightweight desktop apps with Rust",
+      "version": "2.0.0",
+      "category": "cross-platform",
+      "keywords": ["cross-platform", "nativephp", "tauri", "desktop", "mobile", "electron", "rust", "ios", "android"],
       "strict": true
     },
     {
-      "name": "vue-js",
-      "source": "./skills/frontend/vue-js",
-      "description": "Vue 3 Composition API, components, composables, reactivity patterns, and VueUse integration",
-      "version": "1.0.0",
-      "category": "frontend",
-      "keywords": ["vue", "vue3", "composition-api", "components"],
-      "strict": true
-    },
-    {
-      "name": "php",
-      "source": "./skills/backend/php",
-      "description": "PHP 8.3+ modern practices, types (readonly, union, intersection), patterns, and standard library",
-      "version": "1.0.0",
-      "category": "backend",
-      "keywords": ["php", "types", "patterns", "practices"],
-      "strict": true
-    },
-    {
-      "name": "mysql",
-      "source": "./skills/database/mysql",
-      "description": "MySQL 8+ schema design, indexes, queries, optimization, and Laravel integration",
-      "version": "1.0.0",
+      "name": "database",
+      "source": "./skills/database",
+      "description": "Database skills: MySQL 8+ schema design and optimization, PostgreSQL 16+ with JSONB and advanced features, Laravel integration",
+      "version": "2.0.0",
       "category": "database",
-      "keywords": ["mysql", "database", "sql", "optimization"],
+      "keywords": ["database", "mysql", "postgresql", "postgres", "sql", "schema", "optimization", "eloquent"],
       "strict": true
     },
     {
-      "name": "postgresql",
-      "source": "./skills/database/postgresql",
-      "description": "PostgreSQL 16+ advanced features, JSONB, indexes, functions, and Laravel integration",
-      "version": "1.0.0",
-      "category": "database",
-      "keywords": ["postgresql", "postgres", "database", "sql"],
-      "strict": true
-    },
-    {
-      "name": "docker",
-      "source": "./skills/devops/docker",
-      "description": "Docker containers, multi-stage builds, and Laravel/Nuxt development environments",
-      "version": "1.0.0",
-      "category": "devops",
-      "keywords": ["docker", "containers", "images", "build"],
-      "strict": true
-    },
-    {
-      "name": "docker-compose",
-      "source": "./skills/devops/docker-compose",
-      "description": "Docker Compose generator for Laravel, Nuxt, PostgreSQL, MySQL, Redis, and multi-service applications with Dockerfiles. Generates optimized docker-compose.yml with networking, volumes, and environment variables for development and production.",
-      "version": "1.0.0",
-      "category": "devops",
-      "keywords": ["docker-compose", "compose", "orchestration", "containers", "deployment"],
-      "strict": true
-    },
-    {
-      "name": "git",
-      "source": "./skills/practices/git",
-      "description": "Git workflows, branching strategies, conventional commits, rebasing, and merge conflict resolution",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["git", "version-control", "workflow"],
-      "strict": true
-    },
-    {
-      "name": "debug",
-      "source": "./skills/practices/debug",
-      "description": "Debugging strategies and techniques for Laravel, Nuxt, Rust, PHP, JavaScript, and Docker. Covers breakpoints, logging, stack traces, Telescope, DevTools, and general troubleshooting methodologies including binary search and rubber duck debugging.",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["debug", "troubleshooting", "bug-fixing", "investigation", "logging"],
-      "strict": true
-    },
-    {
-      "name": "error-resolution",
-      "source": "./skills/practices/error-resolution",
-      "description": "Error resolution skill that analyzes error messages, stack traces, and context to provide solutions. Can ask clarifying questions about Laravel exceptions, Nuxt errors, Rust panics, JavaScript errors, Docker issues, and general problems with the ability to request more information when needed.",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["error-resolution", "troubleshooting", "exceptions", "errors", "problem-solving"],
-      "strict": true
-    },
-    {
-      "name": "searxng",
-      "source": "./skills/practices/searxng",
-      "description": "Privacy-focused web search using SearXNG to find documentation, examples, solutions, and resources from multiple search engines. Supports categorized searches (general, IT, files, images, videos), site-specific queries, and language filtering for effective research.",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["search", "research", "documentation", "web-search", "searxng", "privacy"],
-      "strict": true
-    },
-    {
-      "name": "testing",
-      "source": "./skills/practices/testing",
-      "description": "Testing strategies for Laravel (Pest) and Nuxt (Vitest), unit tests, integration tests, E2E with Playwright",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["testing", "tdd", "unit-tests", "integration"],
-      "strict": true
-    },
-    {
-      "name": "security",
-      "source": "./skills/practices/security",
-      "description": "Security practices, OWASP Top 10, Laravel authentication, authorization, encryption, and validation",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["security", "owasp", "auth", "encryption"],
-      "strict": true
-    },
-    {
-      "name": "code-review",
-      "source": "./skills/practices/code-review",
-      "description": "Code review patterns, what to check, how to provide feedback, and Laravel/Vue specific review guidelines",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["review", "code-quality", "feedback"],
-      "strict": true
-    },
-    {
-      "name": "documentation",
-      "source": "./skills/practices/documentation",
-      "description": "Documentation practices, API docs with PHPDoc/Nuxt, README, and inline comments",
-      "version": "1.0.0",
-      "category": "practices",
-      "keywords": ["docs", "documentation", "api-docs"],
-      "strict": true
-    },
-    {
-      "name": "shadcn-vue",
-      "source": "./skills/frontend/shadcn-vue",
-      "description": "shadcn-vue accessible components with Radix Vue primitives and Tailwind CSS styling",
-      "version": "1.0.0",
-      "category": "frontend",
-      "keywords": ["shadcn", "vue", "components", "accessibility"],
-      "strict": true
-    },
-    {
-      "name": "html-css",
-      "source": "./skills/frontend/html-css",
-      "description": "HTML5 semantic markup, CSS3 layouts, responsive design, and Tailwind CSS utilities",
-      "version": "1.0.0",
-      "category": "frontend",
-      "keywords": ["html", "css", "markup", "responsive", "tailwind"],
-      "strict": true
-    },
-    {
-      "name": "design-systems",
-      "source": "./skills/design/design-systems",
-      "description": "Design systems, design tokens, component consistency, and UI/UX best practices",
-      "version": "1.0.0",
+      "name": "design",
+      "source": "./skills/design",
+      "description": "Design systems skills: Design tokens, component consistency, UI/UX best practices for web applications",
+      "version": "2.0.0",
       "category": "design",
-      "keywords": ["design", "tokens", "consistency", "ui"],
+      "keywords": ["design", "design-systems", "ui", "ux", "tokens", "consistency", "components"],
       "strict": true
     },
     {
-      "name": "graphql",
-      "source": "./skills/backend/graphql",
-      "description": "GraphQL API design with Lighthouse, schema, resolvers, queries, mutations, and subscriptions",
-      "version": "1.0.0",
-      "category": "backend",
-      "keywords": ["graphql", "api", "schema", "resolvers", "lighthouse"],
-      "strict": true
-    },
-    {
-      "name": "api",
-      "source": "./skills/backend/api",
-      "description": "REST API design with Laravel, resources, validation, versioning, error handling, and OpenAPI documentation",
-      "version": "1.0.0",
-      "category": "backend",
-      "keywords": ["api", "rest", "resources", "validation", "openapi"],
-      "strict": true
-    },
-    {
-      "name": "nativephp",
-      "source": "./skills/cross-platform/nativephp",
-      "description": "NativePHP v2 (desktop Electron) and v3 (mobile iOS/Android) for creating native apps with PHP and Laravel. Features window management, menus, dialogs, notifications, system tray, and offline-first mobile apps.",
-      "version": "1.0.0",
-      "category": "cross-platform",
-      "keywords": ["nativephp", "laravel", "desktop", "mobile", "electron", "ios", "android", "php"],
-      "strict": true
-    },
-    {
-      "name": "tauri",
-      "source": "./skills/cross-platform/tauri",
-      "description": "Tauri 2 for building lightweight desktop apps with Rust backend + WebView frontend. Includes Nuxt 4 integration via nuxtor template, commands, events, window management, dialogs, and cross-platform builds.",
-      "version": "1.0.0",
-      "category": "cross-platform",
-      "keywords": ["tauri", "rust", "desktop", "nuxt", "vue", "nuxtor", "webview", "cross-platform"],
-      "strict": true
-    },
-    {
-      "name": "ci-cd",
-      "source": "./skills/devops/ci-cd",
-      "description": "CI/CD automation with GitHub Actions and GitLab CI for Laravel and Nuxt projects. Covers testing workflows, build pipelines, deployment strategies (rolling, blue-green, canary), secrets management, branch protection, multi-environment deployments, and zero-downtime deployments to VPS or cloud platforms.",
-      "version": "1.0.0",
+      "name": "devops",
+      "source": "./skills/devops",
+      "description": "DevOps skills: Docker containers and multi-stage builds, Docker Compose orchestration, CI/CD with GitHub Actions and GitLab CI",
+      "version": "2.0.0",
       "category": "devops",
-      "keywords": ["ci-cd", "github-actions", "gitlab-ci", "deployment", "automation", "pipeline", "workflows", "testing"],
+      "keywords": ["devops", "docker", "docker-compose", "ci-cd", "github-actions", "gitlab-ci", "deployment", "infrastructure"],
       "strict": true
     },
     {
-      "name": "redis",
-      "source": "./skills/backend/redis",
-      "description": "Redis fast data store for Laravel PHP applications. Covers Redis data types (strings, hashes, lists, sets, sorted sets), Laravel Redis integration for cache, queue workers, pub/sub messaging, sessions, rate limiting, distributed locks, caching strategies (cache-aside, write-through), Docker Redis setup, and Redis Insight monitoring.",
-      "version": "1.0.0",
-      "category": "backend",
-      "keywords": ["redis", "cache", "queue", "pub-sub", "sessions", "laravel", "php", "caching", "rate-limiting"],
-      "strict": true
-    },
-    {
-      "name": "api-testing",
-      "source": "./skills/practices/api-testing",
-      "description": "API testing for REST/GraphQL Laravel applications with Pest and PHPUnit. Covers CRUD tests, JSON assertions, authentication testing (Sanctum, Passport), authorization, validation testing, factories, states, mocking (HTTP, Queue, Events, Mail, Notifications), dataset testing, API resources, and TDD/BDD practices for comprehensive API coverage.",
-      "version": "1.0.0",
+      "name": "practices",
+      "source": "./skills/practices",
+      "description": "Development best practices: Git workflows, Testing (Pest, Vitest, Playwright), API Testing, Security (OWASP), Code Review, Documentation, Debug, Error Resolution, SearXNG search",
+      "version": "2.0.0",
       "category": "practices",
-      "keywords": ["api", "testing", "pest", "phpunit", "laravel", "rest", "graphql", "tdd", "bdd", "mocking", "assertions"],
+      "keywords": ["practices", "git", "testing", "security", "code-review", "documentation", "debug", "error-resolution", "searxng", "tdd", "bdd"],
       "strict": true
     }
   ]

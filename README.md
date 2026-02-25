@@ -1,64 +1,20 @@
 # Fullstack Dev Skills
 
-Collection de skills Claude Code professionnels pour le développement fullstack avec Laravel 12, Nuxt 4, NativePHP, Tauri, PHP 8.3, MySQL, PostgreSQL, Docker, Redis, et les meilleures pratiques (Git, Testing, Security, CI/CD, Debug, Error Resolution).
+Collection de 7 plugins Claude Code professionnels pour le développement fullstack avec Laravel 12, Nuxt 4, NativePHP, Tauri, PHP 8.3, MySQL, PostgreSQL, Docker, Redis, et les meilleures pratiques (Git, Testing, Security, CI/CD, Debug, Error Resolution).
 
-## 🚀 26 Skills Professionnels
+## 🚀 7 Plugins Catégoriels
 
-### Frontend (5)
-| Skill | Description |
-|-------|-------------|
-| **Nuxt UI** | Composants UI v4 avec Tailwind Variants theming, forms, modals, tables |
-| **Vue.js** | Vue 3 Composition API, composables, réactivité, VueUse integration |
-| **shadcn-vue** | Composants accessibles avec Radix Vue primitives |
-| **HTML/CSS** | HTML5 sémantique, CSS3 layouts, responsive design, Tailwind CSS |
+Chaque plugin regroupe plusieurs skills spécialisés par domaine :
 
-### Backend (6)
-| Skill | Description |
-|-------|-------------|
-| **Laravel** | Laravel 12+ : routes, controllers, models, migrations, queues, testing |
-| **PHP** | PHP 8.3+ : types modernes (readonly, union, intersection), patterns |
-| **API REST** | Design, validation, versioning, error handling, OpenAPI docs |
-| **GraphQL** | Schema Lighthouse, resolvers, queries, mutations, subscriptions |
-| **Redis** | Cache, queues, pub/sub, sessions, rate limiting, distributed locks |
-| **NativePHP** | Apps natives PHP v2 (desktop Electron) et v3 (mobile iOS/Android) |
-
-### Cross-Platform (2)
-| Skill | Description |
-|-------|-------------|
-| **NativePHP** | Desktop (Electron) et mobile avec PHP/Laravel - window, menus, dialogs |
-| **Tauri** | Desktop léger avec Rust + WebView, Nuxt 4 integration via nuxtor |
-
-### Database (2)
-| Skill | Description |
-|-------|-------------|
-| **MySQL** | Schema design, indexes, queries, optimisation Laravel 12 |
-| **PostgreSQL** | JSONB, indexes avancés, functions, Laravel integration |
-
-### DevOps (4)
-| Skill | Description |
-|-------|-------------|
-| **Docker** | Containers, multi-stage builds, Laravel/Nuxt environments |
-| **Docker Compose** | Orchestrateur multi-services (Laravel + Nuxt + DB + Redis) |
-| **CI/CD** | GitHub Actions, GitLab CI, workflows, déploiement zero-downtime |
-| **Tauri** | Cross-platform desktop apps avec Rust backend + Nuxt frontend |
-
-### Practices (7)
-| Skill | Description |
-|-------|-------------|
-| **Git** | Workflows, branching strategies, conventional commits, rebasing |
-| **Testing** | Pest (Laravel), Vitest (Nuxt), Playwright (E2E), TDD/BDD |
-| **API Testing** | Pest/PHPUnit pour APIs REST/GraphQL, mocking, assertions |
-| **Security** | OWASP Top 10, auth Laravel, encryption, validation |
-| **Code Review** | Patterns, guidelines Laravel/Vue, feedback |
-| **Documentation** | API docs PHPDoc/Nuxt, README, inline comments |
-| **Debug** | Laravel Telescope, Nuxt DevTools, debugging strategies |
-| **Error Resolution** | Analyse erreurs avec questions de clarification |
-| **SearXNG** | Recherche web privacy-focused pour documentation |
-
-### Design (1)
-| Skill | Description |
-|-------|-------------|
-| **Design Systems** | Design tokens, component consistency, UI/UX best practices |
+| Plugin | Skills inclus | Description |
+|--------|---------------|-------------|
+| **frontend** | Nuxt UI, Vue.js, shadcn-vue, HTML/CSS | Composants UI v4, Vue 3 Composition API, shadcn-vue accessible, HTML5/CSS3 avec Tailwind |
+| **backend** | Laravel, PHP, API REST, GraphQL, Redis | Laravel 12+, PHP 8.3, API REST/GraphQL, Redis cache/queues |
+| **cross-platform** | NativePHP, Tauri | Desktop (Electron/Rust) et mobile iOS/Android avec PHP ou Rust |
+| **database** | MySQL, PostgreSQL | Schema design, indexes, optimisation, JSONB, Laravel integration |
+| **design** | Design Systems | Design tokens, component consistency, UI/UX best practices |
+| **devops** | Docker, Docker Compose, CI/CD | Containers, orchestration multi-services, GitHub Actions, GitLab CI |
+| **practices** | Git, Testing, API Testing, Security, Code Review, Documentation, Debug, Error Resolution, SearXNG | Workflows, TDD/BDD, OWASP, code review, debugging, recherche web |
 
 ---
 
@@ -77,7 +33,7 @@ cd ~/claude-skills/fullstack-dev-skills
 # Redémarrer Claude Code
 ```
 
-### Via Installation Manuel
+### Via Installation Manuelle
 
 ```bash
 # Copier les skills
@@ -102,44 +58,114 @@ cp .claude-plugin/marketplace.json ~/.claude/skills/marketplace.json
 
 Les skills sont activés automatiquement selon le contexte :
 
-### Laravel
+### Frontend Plugin
+
 ```
-"Create a Laravel model" → /laravel:model
-"Generate a migration" → /laravel:migrate
-"Add a controller" → /laravel:controller
+# Nuxt UI
+"Create a button component" → /frontend:nuxt-ui
+"Build a form" → /frontend:nuxt-ui
+"Add a modal" → /frontend:nuxt-ui
+
+# Vue.js
+"Create a composable" → /frontend:vue-js
+"Make a component" → /frontend:vue-js
+
+# shadcn-vue
+"Add accessible component" → /frontend:shadcn-vue
+
+# HTML/CSS
+"Create semantic markup" → /frontend:html-css
 ```
 
-### Nuxt UI
+### Backend Plugin
+
 ```
-"Create a button component" → /ui:component
-"Build a form" → /ui:form
-"Add a modal" → /ui:modal
+# Laravel
+"Create a Laravel model" → /backend:laravel
+"Generate a migration" → /backend:laravel
+"Add a controller" → /backend:laravel
+
+# PHP
+"Use modern PHP types" → /backend:php
+
+# API REST
+"Design REST API" → /backend:api
+
+# GraphQL
+"Create GraphQL schema" → /backend:graphql
+
+# Redis
+"Setup Redis cache" → /backend:redis
+"Configure queue worker" → /backend:redis
 ```
 
-### Vue.js
+### Cross-Platform Plugin
+
 ```
-"Create a composable" → /vue:composable
-"Make a component" → /vue:component
+# NativePHP
+"Create desktop app" → /cross-platform:nativephp
+"Add native menu" → /cross-platform:nativephp
+
+# Tauri
+"Build Tauri app" → /cross-platform:tauri
+"Add Rust command" → /cross-platform:tauri
 ```
 
-### Redis
+### Database Plugin
+
 ```
-"Setup Redis cache" → /redis:cache
-"Configure queue worker" → /redis:queue
-"Implement pub/sub" → /redis:pubsub
+# MySQL
+"Design MySQL schema" → /database:mysql
+"Optimize query" → /database:mysql
+
+# PostgreSQL
+"Use JSONB" → /database:postgresql
+"Create PostgreSQL function" → /database:postgresql
 ```
 
-### CI/CD
+### DevOps Plugin
+
 ```
-"Create GitHub Actions workflow" → /ci-cd:workflow
-"Setup deployment pipeline" → /ci-cd:deploy
+# Docker
+"Create Dockerfile" → /devops:docker
+
+# Docker Compose
+"Setup multi-service environment" → /devops:docker-compose
+
+# CI/CD
+"Create GitHub Actions workflow" → /devops:ci-cd
+"Setup deployment pipeline" → /devops:ci-cd
 ```
 
-### API Testing
+### Practices Plugin
+
 ```
-"Write API test with Pest" → /api-testing:pest
-"Test authentication" → /api-testing:auth
-"Mock HTTP request" → /api-testing:mock
+# Git
+"Configure Git workflow" → /practices:git
+
+# Testing
+"Write Pest test" → /practices:testing
+"Create E2E test" → /practices:testing
+
+# API Testing
+"Write API test" → /practices:api-testing
+"Mock HTTP request" → /practices:api-testing
+
+# Security
+"Add authentication" → /practices:security
+"Check OWASP compliance" → /practices:security
+
+# Code Review
+"Review this code" → /practices:code-review
+
+# Debug
+"Debug Laravel error" → /practices:debug
+
+# Error Resolution
+"Fix this error" → /practices:error-resolution
+
+# SearXNG
+"Search documentation" → /practices:searxng
 ```
 
 ---
@@ -149,7 +175,7 @@ Les skills sont activés automatiquement selon le contexte :
 ```
 fullstack-dev-skills/
 ├── .claude-plugin/
-│   └── marketplace.json          # Manifeste des 27 skills
+│   └── marketplace.json          # Manifeste des 7 plugins
 ├── .mcp.json                     # Configuration MCP (Context7, Nuxt, SearXNG)
 ├── skills/                       # Skills organisés par catégorie
 │   ├── frontend/                 # Nuxt UI, Vue.js, shadcn-vue, HTML/CSS
@@ -177,24 +203,24 @@ fullstack-dev-skills/
 
 ### Marketplace (.claude-plugin/marketplace.json)
 
-Le manifeste définit les 27 skills avec leurs métadonnées :
+Le manifeste définit les 7 plugins avec leurs métadonnées :
 
 ```json
 {
   "name": "fullstack-dev-skills",
   "metadata": {
-    "description": "Comprehensive Claude Code skills for fullstack development...",
-    "version": "1.0.0"
+    "description": "Comprehensive Claude Code plugins for fullstack development...",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "laravel",
-      "description": "Laravel 12+ framework...",
-      "category": "backend",
-      "keywords": ["laravel", "php", "framework"],
+      "name": "frontend",
+      "description": "Frontend development skills: Nuxt UI v4...",
+      "category": "frontend",
+      "keywords": ["frontend", "vue", "nuxt", "nuxt-ui"],
       "strict": true
     }
-    // ... 26 autres skills
+    // ... 6 autres plugins
   ]
 }
 ```
@@ -223,12 +249,12 @@ Tous les skills respectent la privacy :
 
 ```bash
 # Utiliser le template
-cp docs/SKILL-TEMPLATE.md skills/my-new-skill/SKILL.md
+cp docs/SKILL-TEMPLATE.md skills/category/my-new-skill/SKILL.md
 
 # Éditer le SKILL.md avec le frontmatter YAML
 # Ajouter les fichiers references/
 
-# Mettre à jour marketplace.json
+# Mettre à jour marketplace.json (si nouvelle catégorie)
 # Lancer validate-skills.sh
 # Sync avec sync-skills.sh
 ```
@@ -265,6 +291,7 @@ MIT License - voir [LICENSE](LICENSE)
 
 ---
 
-**Version**: 1.0.0
+**Version**: 2.0.0
+**Plugins**: 7
 **Skills**: 26
-**Catégories**: 7 (Frontend, Backend, Cross-Platform, Database, DevOps, Practices, Design)
+**Catégories**: Frontend, Backend, Cross-Platform, Database, DevOps, Practices, Design
