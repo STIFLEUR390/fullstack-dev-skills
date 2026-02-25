@@ -20,11 +20,27 @@ Chaque plugin regroupe plusieurs skills spécialisés par domaine :
 
 ## 📦 Installation
 
-### Via Git Clone
+### Méthode 1 : Via la Marketplace Claude Code (Recommandé)
+
+```bash
+# Ajouter la marketplace
+claude marketplace add https://github.com/herold18/fullstack-dev-skills
+
+# Installer tous les plugins
+claude plugin install frontend@fullstack-dev-skills
+claude plugin install backend@fullstack-dev-skills
+claude plugin install cross-platform@fullstack-dev-skills
+claude plugin install database@fullstack-dev-skills
+claude plugin install design@fullstack-dev-skills
+claude plugin install devops@fullstack-dev-skills
+claude plugin install practices@fullstack-dev-skills
+```
+
+### Méthode 2 : Via Git Clone
 
 ```bash
 # Cloner le dépôt
-git clone https://github.com/herold18/fullstack-dev-skills.git ~/claude-skills/fullstack-dev-skills
+git clone https://github.com/STIFLEUR390/fullstack-dev-skills.git ~/claude-skills/fullstack-dev-skills
 cd ~/claude-skills/fullstack-dev-skills
 
 # Synchroniser vers ~/.claude/skills/
@@ -33,14 +49,20 @@ cd ~/claude-skills/fullstack-dev-skills
 # Redémarrer Claude Code
 ```
 
-### Via Installation Manuelle
+### Méthode 3 : Installation Manuelle
 
 ```bash
-# Copier les skills
-cp -r skills/* ~/.claude/skills/
+# Créer le répertoire cible
+mkdir -p ~/.claude/skills/fullstack-dev-skills
+
+# Copier les skills par catégorie
+cp -r skills/* ~/.claude/skills/fullstack-dev-skills/
 
 # Copier le marketplace
-cp .claude-plugin/marketplace.json ~/.claude/skills/marketplace.json
+cp .claude-plugin/marketplace.json ~/.claude/skills/fullstack-dev-skills/
+
+# Copier la configuration MCP (optionnel)
+cp .mcp.json ~/.claude/skills/fullstack-dev-skills/
 ```
 
 ### Vérifier l'installation
@@ -50,6 +72,18 @@ cp .claude-plugin/marketplace.json ~/.claude/skills/marketplace.json
 ./scripts/validate-skills.sh
 
 # Devrait afficher : ✓ All validations passed!
+```
+
+### Installation selective (par plugin)
+
+```bash
+# Installer uniquement le plugin frontend
+cp -r skills/frontend ~/.claude/skills/
+
+# Installer uniquement le plugin backend
+cp -r skills/backend ~/.claude/skills/
+
+# Etc. pour chaque catégorie
 ```
 
 ---
